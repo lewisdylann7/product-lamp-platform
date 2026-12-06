@@ -1,0 +1,122 @@
+# =============================================================================
+# Terraform
+# =============================================================================
+
+#tfstate contains secrets
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+
+#crash logs may contain sensitive values
+crash.log
+crash.*.log
+
+#Can contain secrets and are environment-specific
+*.tfplan
+*.tfplan.json
+
+#May be hundreds of megabytes, stores provider plugins. can be redownloaded by terraform init
+.terraform/
+**/.terraform/*
+
+#Local CLI config can hold credentials
+.terraformrc
+terraform.rc
+
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformignore
+# =============================================================================
+# Variable files
+# =============================================================================
+# tfvars hold subscription IDs, IP addresses, and possibly secrets.
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+!*.tfvars.json.example
+# =============================================================================
+# Secrets and credentials
+# =============================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+secrets.json
+credentials.json
+*credentials*.json
+# =============================================================================
+# Kubernetes
+# =============================================================================
+# kubeconfig files grant cluster admin access
+*.kubeconfig
+kubeconfig
+.kube/
+kubeconfig.*
+# Rendered secrets must never be committed
+**/secrets-decrypted.yaml
+**/*-sealed-secrets-backup.yaml
+
+# =============================================================================
+# Editors and operating systems
+# =============================================================================
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# =============================================================================
+# Python (used by checkov and our helper scripts)
+# =============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+
+# =============================================================================
+# Node (used later for container tooling)
+# =============================================================================
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.next/
+dist/
+build/
+coverage/
+
+# =============================================================================
+# Logs and temporary files
+# =============================================================================
+*.log
+logs/
+tmp/
+temp/
+scratch/
+
+# =============================================================================
+# Local build output — never commit generated artifacts
+# =============================================================================
+outputs/
+*.zip
+*.tar.gz
